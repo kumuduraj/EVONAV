@@ -1,0 +1,308 @@
+/*
+ * Evonav Login Style (opt-in: Evonav Settings > Login Style).
+ *
+ * Inert unless evonav.website.update_website_context adds
+ * body.evonav-login-style on /login or /update-password, together with the
+ * --evl-* variables (accent shades, headline, subline).
+ *
+ * Layout and design approach adapted from fizmoh-theme (login.css,
+ * https://github.com/uiuxnick/fizmoh-theme, commit cf3ba07):
+ *   MIT License, Copyright (c) 2026 FizMoh
+ *   Permission is hereby granted, free of charge, to any person obtaining a
+ *   copy of this software and associated documentation files (the
+ *   "Software"), to deal in the Software without restriction, including
+ *   without limitation the rights to use, copy, modify, merge, publish,
+ *   distribute, sublicense, and/or sell copies of the Software, and to
+ *   permit persons to whom the Software is furnished to do so, subject to
+ *   the following conditions: The above copyright notice and this permission
+ *   notice shall be included in all copies or substantial portions of the
+ *   Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+ *   Full text: THIRD_PARTY_NOTICES.md.
+ * No FizMoh name, logo, slogan, image or font is used. Plain CSS (no nesting,
+ * :is() or :has()) so older browsers apply it too. Font: Frappe's own.
+ */
+
+/* ---------- base (light) ---------- */
+body.evonav-login-style[data-path="login"],
+body.evonav-login-style[data-path="update-password"] {
+	--evl-bg: #f5f6f8;
+	--evl-card: #ffffff;
+	--evl-card-border: #e4e7ec;
+	--evl-ink: #14171c;
+	--evl-ink-muted: #5b6270;
+	--evl-label: #3a404c;
+	--evl-field-bg: #ffffff;
+	--evl-field-border: #d3d8e0;
+	--evl-link: var(--evl-accent-text, #171717);
+	--evl-shadow: 0 24px 60px rgba(20, 23, 28, 0.1), 0 2px 8px rgba(20, 23, 28, 0.05);
+	background: var(--evl-bg);
+	min-height: 100vh;
+}
+
+body.evonav-login-style[data-path="login"] .navbar,
+body.evonav-login-style[data-path="update-password"] .navbar,
+body.evonav-login-style[data-path="login"] .web-footer,
+body.evonav-login-style[data-path="update-password"] .web-footer,
+body.evonav-login-style[data-path="login"] footer,
+body.evonav-login-style[data-path="update-password"] footer {
+	display: none;
+}
+
+body.evonav-login-style[data-path="login"] .page-content-wrapper,
+body.evonav-login-style[data-path="update-password"] .page-content-wrapper {
+	min-height: 100vh;
+	padding: 24px 16px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+body.evonav-login-style[data-path="login"] .page-content-wrapper > .container,
+body.evonav-login-style[data-path="update-password"] .page-content-wrapper > .container {
+	width: 100%;
+}
+
+body.evonav-login-style[data-path="login"] .page-card,
+body.evonav-login-style[data-path="update-password"] .page-card {
+	background: var(--evl-card);
+	max-width: 420px;
+	padding: 36px 34px;
+	border: 1px solid var(--evl-card-border);
+	border-radius: 16px;
+	box-shadow: var(--evl-shadow);
+}
+
+body.evonav-login-style[data-path="login"] .page-card .page-card-head,
+body.evonav-login-style[data-path="update-password"] .page-card .page-card-head {
+	align-items: center;
+	text-align: center;
+}
+
+body.evonav-login-style[data-path="login"] .page-card .page-card-head img.app-logo,
+body.evonav-login-style[data-path="update-password"] .page-card .page-card-head img.app-logo {
+	max-height: 56px;
+	max-width: 220px;
+	width: auto;
+}
+
+body.evonav-login-style[data-path="login"] .page-card .page-card-head h4,
+body.evonav-login-style[data-path="update-password"] .page-card .page-card-head h4 {
+	color: var(--evl-ink);
+	font-weight: 700;
+	letter-spacing: -0.015em;
+	text-align: center;
+}
+
+body.evonav-login-style[data-path="login"] .page-card .page-card-subtitle,
+body.evonav-login-style[data-path="update-password"] .page-card .page-card-subtitle {
+	color: var(--evl-ink-muted);
+	text-align: center;
+}
+
+body.evonav-login-style[data-path="login"] .page-card .page-card-body label,
+body.evonav-login-style[data-path="update-password"] .page-card .page-card-body label {
+	color: var(--evl-label);
+	font-weight: 600;
+}
+
+body.evonav-login-style[data-path="login"] .page-card .page-card-body input.form-control,
+body.evonav-login-style[data-path="update-password"] .page-card .page-card-body input.form-control {
+	height: 42px;
+	padding: 8px 12px;
+	font-size: 14px;
+	color: var(--evl-ink);
+	background: var(--evl-field-bg);
+	border: 1px solid var(--evl-field-border);
+	border-radius: 10px;
+}
+
+body.evonav-login-style[data-path="login"] .page-card .page-card-body .password-field input.form-control,
+body.evonav-login-style[data-path="update-password"] .page-card .page-card-body .password-field input.form-control {
+	padding-right: 40px;
+}
+
+body.evonav-login-style[data-path="login"] .page-card .page-card-body input.form-control:focus,
+body.evonav-login-style[data-path="update-password"] .page-card .page-card-body input.form-control:focus {
+	border-color: var(--evl-accent, #171717);
+	box-shadow: 0 0 0 4px rgba(var(--evl-accent-rgb, 23, 23, 23), 0.16);
+	outline: none;
+}
+
+body.evonav-login-style[data-path="login"] .page-card .page-card-body .form-group.invalid input.form-control,
+body.evonav-login-style[data-path="update-password"] .page-card .page-card-body .form-group.invalid input.form-control {
+	border-color: #d64545;
+}
+
+body.evonav-login-style[data-path="login"] .page-card a,
+body.evonav-login-style[data-path="update-password"] .page-card a {
+	color: var(--evl-link);
+	font-weight: 600;
+}
+
+body.evonav-login-style[data-path="login"] .page-card .page-card-actions .es-button[data-variant="solid"],
+body.evonav-login-style[data-path="update-password"] .page-card .page-card-actions .es-button[data-variant="solid"],
+body.evonav-login-style[data-path="login"] .page-card .page-card-actions .btn-login,
+body.evonav-login-style[data-path="update-password"] .page-card .page-card-actions .btn-update {
+	height: 44px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #ffffff;
+	background: var(--evl-accent, #171717);
+	border: 0;
+	border-radius: 10px;
+	box-shadow: 0 8px 18px rgba(var(--evl-accent-rgb, 23, 23, 23), 0.28);
+	transition: background-color 0.15s, transform 0.1s;
+}
+
+body.evonav-login-style[data-path="login"] .page-card .page-card-actions .es-button[data-variant="solid"]:hover,
+body.evonav-login-style[data-path="update-password"] .page-card .page-card-actions .es-button[data-variant="solid"]:hover,
+body.evonav-login-style[data-path="login"] .page-card .page-card-actions .btn-login:hover,
+body.evonav-login-style[data-path="update-password"] .page-card .page-card-actions .btn-update:hover {
+	color: #ffffff;
+	background: var(--evl-accent-hover, #000000);
+}
+
+body.evonav-login-style[data-path="login"] .page-card .page-card-actions .es-button[data-variant="solid"]:active,
+body.evonav-login-style[data-path="update-password"] .page-card .page-card-actions .es-button[data-variant="solid"]:active {
+	transform: translateY(1px);
+}
+
+body.evonav-login-style[data-path="login"] .page-card .page-card-actions .es-button[data-variant="solid"]:disabled,
+body.evonav-login-style[data-path="update-password"] .page-card .page-card-actions .es-button[data-variant="solid"]:disabled {
+	opacity: 0.6;
+	box-shadow: none;
+}
+
+body.evonav-login-style[data-path="login"] .page-card .page-card-actions .btn-login-option,
+body.evonav-login-style[data-path="update-password"] .page-card .page-card-actions .btn-login-option {
+	height: 42px;
+	font-weight: 600;
+	color: var(--evl-ink);
+	background: var(--evl-card);
+	border: 1px solid var(--evl-field-border);
+	border-radius: 10px;
+}
+
+body.evonav-login-style[data-path="login"] .page-card .page-card-actions .btn-login-option:hover,
+body.evonav-login-style[data-path="update-password"] .page-card .page-card-actions .btn-login-option:hover {
+	border-color: var(--evl-accent, #171717);
+}
+
+/* ---------- dark (follows the operating system) ---------- */
+@media (prefers-color-scheme: dark) {
+	body.evonav-login-style[data-path="login"],
+	body.evonav-login-style[data-path="update-password"] {
+		--evl-bg: #0f1114;
+		--evl-card: #181b20;
+		--evl-card-border: #2a2f37;
+		--evl-ink: #eceef1;
+		--evl-ink-muted: #a3aab5;
+		--evl-label: #c9ced6;
+		--evl-field-bg: #111317;
+		--evl-field-border: #3a404a;
+		--evl-link: var(--evl-accent-text-dark, #e5e5e5);
+		--evl-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+		color-scheme: dark;
+	}
+
+	body.evonav-login-style[data-path="login"] .page-card .page-card-body .toggle-password,
+	body.evonav-login-style[data-path="update-password"] .page-card .page-card-body .toggle-password {
+		stroke: var(--evl-ink-muted);
+	}
+
+	body.evonav-login-style[data-path="login"] .page-card .page-card-body ::placeholder,
+	body.evonav-login-style[data-path="update-password"] .page-card .page-card-body ::placeholder {
+		color: #6b7280;
+	}
+}
+
+/* ---------- split panel, wide screens ---------- */
+@media (min-width: 992px) {
+	body.evonav-login-style[data-path="login"],
+	body.evonav-login-style[data-path="update-password"] {
+		padding-left: 42vw;
+	}
+
+	body.evonav-login-style[data-path="login"]::before,
+	body.evonav-login-style[data-path="update-password"]::before {
+		content: "";
+		position: fixed;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		width: 42vw;
+		z-index: 0;
+		background-color: var(--evl-panel-mid, #171717);
+		background-image: radial-gradient(
+			120% 90% at 0% 0%,
+			var(--evl-accent, #171717) 0%,
+			var(--evl-panel-mid, #111111) 38%,
+			var(--evl-panel-deep, #000000) 78%
+		);
+	}
+
+	/* Headline sits on the panel's middle line and grows upwards, the
+	   subline starts just below it, so neither can run into the other. */
+	body.evonav-login-style[data-path="login"]::after,
+	body.evonav-login-style[data-path="update-password"]::after {
+		content: var(--evl-headline, "");
+		position: fixed;
+		left: 5vw;
+		width: 32vw;
+		bottom: 50%;
+		z-index: 1;
+		color: #ffffff;
+		font-size: 34px;
+		font-size: clamp(26px, 2.6vw, 42px);
+		font-weight: 700;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+	}
+
+	body.evonav-login-style[data-path="login"] .page-content-wrapper::before,
+	body.evonav-login-style[data-path="update-password"] .page-content-wrapper::before {
+		content: var(--evl-subline, "");
+		position: fixed;
+		left: 5vw;
+		width: 32vw;
+		top: calc(50% + 14px);
+		z-index: 1;
+		color: rgba(255, 255, 255, 0.82);
+		font-size: 17px;
+		font-weight: 500;
+		line-height: 1.5;
+	}
+}
+
+/* ---------- narrow screens: accent strip instead of the panel ---------- */
+@media (max-width: 991.98px) {
+	body.evonav-login-style[data-path="login"]::before,
+	body.evonav-login-style[data-path="update-password"]::before {
+		content: "";
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 4px;
+		z-index: 2;
+		background: var(--evl-accent, #171717);
+	}
+}
+
+@media (max-width: 575.98px) {
+	body.evonav-login-style[data-path="login"] .page-content-wrapper,
+	body.evonav-login-style[data-path="update-password"] .page-content-wrapper {
+		padding: 0;
+		align-items: stretch;
+	}
+
+	body.evonav-login-style[data-path="login"] .page-card,
+	body.evonav-login-style[data-path="update-password"] .page-card {
+		max-width: 100%;
+		min-height: 100vh;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+		padding: 56px 28px 32px;
+	}
+}

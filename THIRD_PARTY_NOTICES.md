@@ -1,0 +1,34 @@
+# Third-party notices
+
+## fizmoh-theme (login page layout)
+
+`evonav/public/css/evonav_login_v1.css` (the opt-in Login Style) adapts the
+layout and design approach of `login.css` from fizmoh-theme
+(https://github.com/uiuxnick/fizmoh-theme, commit
+cf3ba07b77298e622d56f5917d0ad719a98f440c). It was rewritten as plain CSS for
+the Frappe v16 login markup; no FizMoh name, logo, slogan, image or font is
+included.
+
+```
+MIT License
+
+Copyright (c) 2026 FizMoh
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

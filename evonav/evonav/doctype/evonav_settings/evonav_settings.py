@@ -2,6 +2,8 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
+from evonav.website import normalize_hex
+
 
 class EvonavSettings(Document):
     def validate(self):
@@ -17,6 +19,11 @@ class EvonavSettings(Document):
                     frappe.throw(
                         _("Row {0}: Role {1} does not exist").format(rule.idx, frappe.bold(role))
                     )
+
+        if self.login_accent_color:
+            self.login_accent_color = self.login_accent_color.strip()
+            if not normalize_hex(self.login_accent_color):
+                frappe.throw(_("Accent Colour must be a hex colour such as #ec1f27"))
 
     def on_update(self):
         # Clear cached bootinfo so changes take effect on next page load

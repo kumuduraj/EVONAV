@@ -11,7 +11,12 @@
   "enable_navbar_hide",
   "navbar_hide_labels",
   "section_role_hide",
-  "role_hide_rules"
+  "role_hide_rules",
+  "section_login_style",
+  "enable_login_style",
+  "login_headline",
+  "login_subline",
+  "login_accent_color"
  ],
  "fields": [
   {
@@ -57,11 +62,45 @@
    "fieldtype": "Table",
    "label": "Role-based Hide Rules",
    "options": "Evonav Role Hide Rule"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_login_style",
+   "fieldtype": "Section Break",
+   "label": "Login Style",
+   "description": "Optional. Restyles /login and /update-password (split panel on wide screens, light and dark). Off by default, so the standard login page is unchanged. The logo still comes from Website Settings; the form and /api/method/login are untouched."
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_login_style",
+   "fieldtype": "Check",
+   "label": "Enable Login Style"
+  },
+  {
+   "depends_on": "enable_login_style",
+   "fieldname": "login_headline",
+   "fieldtype": "Data",
+   "label": "Headline",
+   "description": "Large text on the coloured panel (screens 992 px and wider)."
+  },
+  {
+   "depends_on": "enable_login_style",
+   "fieldname": "login_subline",
+   "fieldtype": "Data",
+   "label": "Subline",
+   "description": "Smaller line under the headline."
+  },
+  {
+   "depends_on": "enable_login_style",
+   "fieldname": "login_accent_color",
+   "fieldtype": "Color",
+   "label": "Accent Colour",
+   "description": "Hex colour for the button, focus ring and panel (#rgb or #rrggbb). Empty = near-black."
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-06 12:00:00.000000",
+ "modified": "2026-12-07 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Evonav",
  "name": "Evonav Settings",

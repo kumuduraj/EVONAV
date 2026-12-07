@@ -23,6 +23,13 @@ frappe.ui.form.on("Evonav Settings", {
                     Apps list) for every user who holds none of the row's
                     Exempt Roles. Administrator is always exempt.</p>
 
+                    <p><b>Login Style</b> (optional, off by default)<br>
+                    Restyles /login and /update-password: centred card,
+                    accent-coloured button, a panel with Headline and Subline
+                    on screens 992 px and wider, dark colours when the device
+                    is in dark mode. The logo comes from Website Settings and
+                    the standard sign-in form is unchanged.</p>
+
                     <p><b>Defaults installed:</b> About, Help, Frappe Support,
                     Reset Desktop Layout (global list).</p>
 

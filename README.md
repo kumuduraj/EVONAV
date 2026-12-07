@@ -29,11 +29,29 @@ Frappe Desk tweaks for workspace icons and navbar items.
    from the `add_to_apps_screen` hooks directly); hiding is visual, not a
    permission.
 
+4. **Login Style** (0.3.0, opt-in, off by default) — `Evonav Settings >
+   Login Style`: *Enable Login Style*, *Headline*, *Subline*, *Accent Colour*.
+   Restyles `/login` and `/update-password` only: centred card, accent button
+   and focus ring, a split panel with the headline and subline from 992 px,
+   an accent strip below that, full-bleed card below 576 px, dark colours
+   under `prefers-color-scheme: dark`. Website navbar/footer hidden there.
+   - Static stylesheet via `web_include_css` (`evonav_login_v1.css`), plain
+     CSS (no nesting / `:is()` / `:has()`), every rule scoped to
+     `body.evonav-login-style`, so it is inert until switched on.
+   - `update_website_context` (`evonav/website.py`) adds that body class and
+     a `:root` block of `--evl-*` variables, only on those two routes and only
+     when enabled. No request hooks, no template overrides.
+   - Logo: Website Settings (unchanged). Form, `/api/method/login` and
+     username login: unchanged. Font: Frappe's own.
+   - Do not combine with nexus_theme's own *Use the Nexus Login Page* or
+     *Apply to Login & Website*; use one login style.
+   - Layout adapted from fizmoh-theme (MIT); see `THIRD_PARTY_NOTICES.md`.
+
 ## Asset filenames
 
 nginx caches `/assets` for a year, so changed asset files get a new name:
-0.2.0 ships `evonav_loader_v2.js` and `navbar_hide_v2.css`. Rename again on
-the next change to either file.
+0.2.0 ships `evonav_loader_v2.js` and `navbar_hide_v2.css`; 0.3.0 adds
+`evonav_login_v1.css`. Rename again on the next change to any of them.
 
 ## Configuration
 
@@ -42,4 +60,4 @@ configure the navbar hide list.
 
 ## License
 
-MIT
+MIT. Third-party notices: `THIRD_PARTY_NOTICES.md`.

@@ -19,6 +19,18 @@ app_include_css = [
 ]
 
 # ─────────────────────────────────────────────────────────────────────────────
+# Login Style (opt-in, 0.3.0). The stylesheet is inert unless
+# evonav.website.update_website_context marks /login or /update-password with
+# body.evonav-login-style, which it only does when Evonav Settings >
+# Enable Login Style is ticked.
+# ─────────────────────────────────────────────────────────────────────────────
+web_include_css = [
+    "/assets/evonav/css/evonav_login_v1.css",
+]
+
+update_website_context = "evonav.website.update_website_context"
+
+# ─────────────────────────────────────────────────────────────────────────────
 # Bootinfo extension — reads Evonav Settings and injects payload source +
 # config into frappe.boot so the loader can pick it up client-side.
 # ─────────────────────────────────────────────────────────────────────────────
