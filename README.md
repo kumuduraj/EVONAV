@@ -115,12 +115,16 @@ bench code or read them from a file (rajerp, `chmod 600`).
 2. `bench --site S install-app erpnext`, run the setup wizard
    (`frappe.desk.page.setup_wizard.setup_wizard.setup_complete`), then
    `bench --site S install-app slprod` and `bench --site S install-app evonav`.
-3. `bench --site S backup --with-files` and, in the same step, any migrate.
+3. `bench --site S backup --with-files && bench --site S migrate` (same step). Needed once after
+   the installs: Frappe syncs `standard_navbar_items` (slprod *Change Password*, evonav
+   *Appearance*) into Navbar Settings only on migrate, not on install-app.
 4. `bench --site S execute evonav.presets.apply --kwargs "{'name': 'gills', 'dry_run': 1}"`
    — read the diff — then the same with `'dry_run': 0`.
 5. Create users with the *Production User* / *Production Manager* role
    profiles (slprod); they get Charcoal + Automatic from the preset rule.
 6. Do not install nexus_theme (the skin is off while it is installed).
+7. Not in the preset: System Settings *Login with Email Link* (new sites default to on; dash has
+   it off). Turn it off in System Settings if the login page should match dash exactly.
 
 ## Changing the look
 
