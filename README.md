@@ -35,7 +35,7 @@ Frappe Desk tweaks for workspace icons and navbar items.
    and focus ring, a split panel with the headline and subline from 992 px,
    an accent strip below that, full-bleed card below 576 px, dark colours
    under `prefers-color-scheme: dark`. Website navbar/footer hidden there.
-   - Static stylesheet via `web_include_css` (`evonav_login_v1.css`), plain
+   - Static stylesheet via `web_include_css` (`evonav_login_v2.css`), plain
      CSS (no nesting / `:is()` / `:has()`), every rule scoped to
      `body.evonav-login-style`, so it is inert until switched on.
    - `update_website_context` (`evonav/website.py`) adds that body class and
@@ -51,7 +51,7 @@ Frappe Desk tweaks for workspace icons and navbar items.
 
 nginx caches `/assets` for a year, so changed asset files get a new name:
 0.2.0 ships `evonav_loader_v2.js` and `navbar_hide_v2.css`; 0.3.0 adds
-`evonav_login_v1.css`. Rename again on the next change to any of them.
+`evonav_login_v2.css`. Rename again on the next change to any of them.
 
 ## Configuration
 

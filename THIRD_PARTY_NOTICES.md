@@ -2,7 +2,7 @@
 
 ## fizmoh-theme (login page layout)
 
-`evonav/public/css/evonav_login_v1.css` (the opt-in Login Style) adapts the
+`evonav/public/css/evonav_login_v2.css` (the opt-in Login Style) adapts the
 layout and design approach of `login.css` from fizmoh-theme
 (https://github.com/uiuxnick/fizmoh-theme, commit
 cf3ba07b77298e622d56f5917d0ad719a98f440c). It was rewritten as plain CSS for

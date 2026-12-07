@@ -62,6 +62,16 @@ body.evonav-login-style[data-path="update-password"] .page-content-wrapper > .co
 	width: 100%;
 }
 
+/* Another web bundle paints the section around the card white with a
+   border; the card is the only surface here. */
+body.evonav-login-style[data-path="login"] .page_content section,
+body.evonav-login-style[data-path="update-password"] .page_content section {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	padding: 0;
+}
+
 body.evonav-login-style[data-path="login"] .page-card,
 body.evonav-login-style[data-path="update-password"] .page-card {
 	background: var(--evl-card);
@@ -291,7 +301,9 @@ body.evonav-login-style[data-path="update-password"] .page-card .page-card-actio
 
 @media (max-width: 575.98px) {
 	body.evonav-login-style[data-path="login"] .page-content-wrapper,
-	body.evonav-login-style[data-path="update-password"] .page-content-wrapper {
+	body.evonav-login-style[data-path="update-password"] .page-content-wrapper,
+	body.evonav-login-style[data-path="login"] .page-content-wrapper > .container,
+	body.evonav-login-style[data-path="update-password"] .page-content-wrapper > .container {
 		padding: 0;
 		align-items: stretch;
 	}

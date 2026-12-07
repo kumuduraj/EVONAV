@@ -25,7 +25,7 @@ app_include_css = [
 # Enable Login Style is ticked.
 # ─────────────────────────────────────────────────────────────────────────────
 web_include_css = [
-    "/assets/evonav/css/evonav_login_v1.css",
+    "/assets/evonav/css/evonav_login_v2.css",
 ]
 
 update_website_context = "evonav.website.update_website_context"
