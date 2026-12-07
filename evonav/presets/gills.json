@@ -159,7 +159,8 @@
   }
  ],
  "system_settings": {
-  "allow_login_using_user_name": 1
+  "allow_login_using_user_name": 1,
+  "login_with_email_link": 0
  },
  "website_settings": {
   "app_logo": "/files/gills-icon.png",
