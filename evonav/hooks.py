@@ -11,11 +11,11 @@ app_license = "MIT"
 # README for why we don't put the payload directly in app_include_js.
 # ─────────────────────────────────────────────────────────────────────────────
 app_include_js = [
-    "/assets/evonav/js/evonav_loader.js",
+    "/assets/evonav/js/evonav_loader_v2.js",
 ]
 
 app_include_css = [
-    "/assets/evonav/css/navbar_hide.css",
+    "/assets/evonav/css/navbar_hide_v2.css",
 ]
 
 # ─────────────────────────────────────────────────────────────────────────────

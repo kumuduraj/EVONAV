@@ -1,4 +1,4 @@
-// evonav_loader.js — small bootstrap registered in app_include_js.
+// evonav_loader_v2.js — small bootstrap registered in app_include_js.
 //
 // Reads frappe.boot.evonav_navbar_hide_js (populated by boot.py) and injects
 // it via document.createElement('script') with an idempotency guard.
@@ -8,7 +8,7 @@
 // load in some Frappe environments. Manual createElement('script') always
 // runs. So we keep the loader tiny here and let it inject the real payload.
 //
-// IMPORTANT: if you change this file, rename it (e.g. evonav_loader_v2.js)
+// IMPORTANT: if you change this file, rename it (e.g. evonav_loader_v3.js)
 // to bust nginx's 1-year asset cache, OR fix the nginx cache headers.
 
 (function () {

@@ -1,5 +1,5 @@
 /*
- * navbar_hide.css — CSS-side reinforcement for navbar item hiding.
+ * navbar_hide_v2.css — CSS-side reinforcement for navbar item hiding.
  *
  * The JS payload sets data-evonav-hidden="true" on hidden elements. This
  * CSS guarantees they stay hidden even if some other script clears the

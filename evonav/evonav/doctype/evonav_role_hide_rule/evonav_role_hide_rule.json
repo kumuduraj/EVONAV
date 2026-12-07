@@ -1,0 +1,50 @@
+{
+ "actions": [],
+ "creation": "2026-12-06 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "target",
+  "label",
+  "exempt_roles"
+ ],
+ "fields": [
+  {
+   "default": "Menu Item",
+   "description": "Menu Item: a navbar / sidebar / user-menu row matched by its visible label. Desk Tile: an app tile on the /desk apps screen (and the sidebar Apps list) matched by app title or app name.",
+   "fieldname": "target",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Target",
+   "options": "Menu Item\nDesk Tile",
+   "reqd": 1
+  },
+  {
+   "description": "Case-insensitive match against the visible label (Menu Item) or the app title / app name (Desk Tile).",
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Label",
+   "reqd": 1
+  },
+  {
+   "description": "One role per line. Users with any of these roles still see the item. Administrator is always exempt.",
+   "fieldname": "exempt_roles",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Exempt Roles"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-06 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Evonav",
+ "name": "Evonav Role Hide Rule",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

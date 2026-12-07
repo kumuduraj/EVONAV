@@ -12,11 +12,19 @@ frappe.ui.form.on("Evonav Settings", {
                     immediately.</p>
 
                     <p><b>Navbar Hide</b><br>
-                    Hides navbar items by label match. Configure one label
-                    per line in the "Navbar Hide Labels" field. Matching is
-                    case-insensitive.</p>
+                    Hides navbar items by label match, for every user. Configure
+                    one label per line in the "Navbar Hide Labels" field.
+                    Matching is case-insensitive.</p>
 
-                    <p><b>Defaults installed:</b> About, Help, Frappe Support.</p>
+                    <p><b>Role-based Hide</b> (optional, empty by default)<br>
+                    Each row hides a <i>Menu Item</i> (by visible label, including
+                    the v16 sidebar and user menus) or a <i>Desk Tile</i> (by app
+                    title or app name, on the /desk apps screen and the sidebar
+                    Apps list) for every user who holds none of the row's
+                    Exempt Roles. Administrator is always exempt.</p>
+
+                    <p><b>Defaults installed:</b> About, Help, Frappe Support,
+                    Reset Desktop Layout (global list).</p>
 
                     <p>Changes take effect on the next page load (no bench
                     restart needed).</p>
