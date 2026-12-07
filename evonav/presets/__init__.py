@@ -6,7 +6,7 @@
 
 A preset holds: Evonav Settings (incl. role hide rules, Login Style, Skin, Appearance and
 default rules), logos for Navbar / Website Settings (bytes in presets/assets/), System
-Settings ``allow_login_using_user_name``, and — only applied where nexus_theme is installed —
+Settings ``allow_login_using_user_name`` / ``login_with_email_link``, and — only applied where nexus_theme is installed —
 nexus Theme Definitions. Never: users, passwords, Role / Module Profiles, Property Setters.
 
 ``apply`` is idempotent and prints a diff; with dry_run nothing is written. ``export`` writes
@@ -44,7 +44,7 @@ RULE_FIELDS = ("target", "label", "exempt_roles")
 NAVBAR_FILE_FIELDS = ("app_logo",)
 WEBSITE_FIELDS = ("app_name",)
 WEBSITE_FILE_FIELDS = ("app_logo", "banner_image", "splash_image", "favicon")
-SYSTEM_FIELDS = ("allow_login_using_user_name",)
+SYSTEM_FIELDS = ("allow_login_using_user_name", "login_with_email_link")
 THEME_FIELDS = (
     "theme_name",
     "is_default",

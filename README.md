@@ -88,7 +88,8 @@ Frappe Desk tweaks for workspace icons and navbar items.
 7. **Presets** (0.4.0) — `evonav/presets/<name>.json` + `presets/assets/`
    (logo files). A preset holds Evonav Settings (hide list, role hide rules,
    Login Style, Skin, Appearance and default rules), Navbar / Website Settings
-   logos and app name, System Settings `allow_login_using_user_name`, and
+   logos and app name, System Settings `allow_login_using_user_name` and
+   `login_with_email_link` (0.4.1), and
    nexus Theme Definitions (applied only where nexus_theme is installed,
    skipped with a warning otherwise). Never users, passwords, Role / Module
    Profiles or Property Setters (those belong to the business app, e.g.
@@ -123,8 +124,8 @@ bench code or read them from a file (rajerp, `chmod 600`).
 5. Create users with the *Production User* / *Production Manager* role
    profiles (slprod); they get Charcoal + Automatic from the preset rule.
 6. Do not install nexus_theme (the skin is off while it is installed).
-7. Not in the preset: System Settings *Login with Email Link* (new sites default to on; dash has
-   it off). Turn it off in System Settings if the login page should match dash exactly.
+7. System Settings *Login with Email Link* is in the preset since 0.4.1 (off, as on dash; new
+   sites default to on).
 
 ## Changing the look
 
