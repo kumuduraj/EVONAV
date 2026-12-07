@@ -62,6 +62,14 @@ def get_bootinfo(bootinfo):
         hide_tiles(bootinfo, tile_labels)
         need_payload = True
 
+    # ── Skin (0.4.0, opt-in; inactive while nexus_theme is installed) ────────
+    try:
+        from evonav import skin
+
+        skin.boot(bootinfo, settings)
+    except Exception:
+        frappe.log_error(frappe.get_traceback(), "Evonav: skin boot failed")
+
     if need_payload:
         # Read the payload source from disk and ship it inline.
         # The loader will inject this via createElement('script').

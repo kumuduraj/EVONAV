@@ -1,0 +1,855 @@
+/* evonav Gills Skin, v1 (evonav 0.4.0)
+   ------------------------------------------------------------------------
+   A fixed skin, not a theme engine: three Gills palettes, no user colours.
+   Active only when <html> carries .evonav-skin-gills (set by evonav's skin
+   payload when Evonav Settings > Skin = Gills and nexus_theme is not
+   installed). Mode = Frappe's own data-theme (User.desk_theme Light / Dark /
+   Automatic). Variant = body class: .evonav-skin-teal swaps the light
+   sidebar from Charcoal to Teal; dark mode is the same for both variants.
+
+   Values: the Gills Theme Definitions on dash.gillsinternational.com
+   (Gills Charcoal / Gills Teal / Gills Dark), sidebar text + active colours
+   as nexus_theme resolves them. The variable mapping and component rules
+   below are ported from nexus_theme 2.1.2 (MIT, Copyright (c) 2026 Abbas
+   Raza; see THIRD_PARTY_NOTICES.md): public/css/theme_variables.bundle.css
+   and the Frappe v16 solid-sidebar rules of sidebar_skin.bundle.css, with
+   the nexus html attribute selector -> html.evonav-skin-gills and nexus
+   theme variables -> --evs-*.
+   Not ported: theme-switch crossfade, hover lift, gradient / tinted /
+   pattern sidebars, v15 navbar + desk-sidebar rules.
+
+   Versioned file name: nginx caches /assets for a year; evonav inlines this
+   file through bootinfo, but bump the name on every change anyway.
+   ------------------------------------------------------------------------ */
+
+
+/* ---- Gills tokens ---- */
+
+html.evonav-skin-gills:not([data-theme="dark"]) {
+  /* Gills Charcoal (light, default variant) */
+  --evs-bg-primary: #ffffff;
+  --evs-bg-surface: #f6f7f9;
+  --evs-bg-input: #ffffff;
+  --evs-text-primary: #1f2328;
+  --evs-text-muted: #59636e;
+  --evs-accent: #ec1f27;
+  --evs-accent-hover: #c91a21;
+  --evs-button-bg: #ec1f27;
+  --evs-button-text: #ffffff;
+  --evs-button-hover-bg: #c91a21;
+  --evs-border: #d8dce2;
+  --evs-font-family: "InterVariable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --evs-font-size-base: 14px;
+  --evs-font-weight-base: 400;
+  --evs-transition-duration: 150ms;
+  --evs-border-radius: 8px;
+  --evs-sidebar-bg: #1f2328;
+  --evs-sidebar-text: #ffffff;
+  --evs-sidebar-active-bg: #474b4f;
+  color-scheme: light;
+}
+
+html.evonav-skin-gills:not([data-theme="dark"]) body.evonav-skin-teal {
+  /* Gills Teal: the light variant differs only in the sidebar */
+  --evs-sidebar-bg: #0f766e;
+  --evs-sidebar-text: #ffffff;
+  --evs-sidebar-active-bg: #0c5e58;
+}
+
+html.evonav-skin-gills[data-theme="dark"] {
+  /* Gills Dark (both variants) */
+  --evs-bg-primary: #17181c;
+  --evs-bg-surface: #1f2126;
+  --evs-bg-input: #24272d;
+  --evs-text-primary: #e7e8ea;
+  --evs-text-muted: #a2a6ad;
+  --evs-accent: #f2545b;
+  --evs-accent-hover: #f47a7f;
+  --evs-button-bg: #ec1f27;
+  --evs-button-text: #ffffff;
+  --evs-button-hover-bg: #c91a21;
+  --evs-border: #2e3138;
+  --evs-font-family: "InterVariable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --evs-font-size-base: 14px;
+  --evs-font-weight-base: 400;
+  --evs-transition-duration: 150ms;
+  --evs-border-radius: 8px;
+  --evs-sidebar-bg: #111317;
+  --evs-sidebar-text: #e7e8ea;
+  --evs-sidebar-active-bg: #38393d;
+  color-scheme: dark;
+}
+
+
+/* ==== ported: nexus_theme theme_variables.bundle.css ==== */
+
+html.evonav-skin-gills {
+
+  --evs-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --evs-shadow-sm:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 1px 3px rgba(0, 0, 0, 0.1),
+    0 1px 2px rgba(0, 0, 0, 0.06);
+  --evs-shadow-md:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 4px 12px rgba(0, 0, 0, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.06);
+  --evs-shadow-lg:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 12px 32px rgba(0, 0, 0, 0.14),
+    0 4px 8px rgba(0, 0, 0, 0.08);
+  --evs-shadow-xl:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 24px 48px rgba(0, 0, 0, 0.2),
+    0 8px 16px rgba(0, 0, 0, 0.1);
+  --evs-ring:
+    0 0 0 3px color-mix(in srgb, var(--evs-accent) 22%, transparent);
+  --evs-ring-strong:
+    0 0 0 3px color-mix(in srgb, var(--evs-accent) 40%, transparent);
+  --evs-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+}
+
+html.evonav-skin-gills[data-theme="dark"] {
+  --evs-shadow-xs: 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --evs-shadow-sm:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 1px 3px rgba(0, 0, 0, 0.4);
+  --evs-shadow-md:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 4px 12px rgba(0, 0, 0, 0.45);
+  --evs-shadow-lg:
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 12px 32px rgba(0, 0, 0, 0.55);
+  --evs-shadow-xl:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 24px 48px rgba(0, 0, 0, 0.65);
+}
+
+html.evonav-skin-gills {
+  --bg-color: var(--evs-bg-primary);
+  --fg-color: var(--evs-bg-primary);
+  --bg-light-gray: var(--evs-bg-surface);
+  --navbar-bg: var(--evs-bg-surface);
+  --subnavbar-bg-color: var(--evs-bg-surface);
+  --card-bg: var(--evs-bg-surface);
+  --modal-bg: var(--evs-bg-primary);
+  --control-bg: var(--evs-bg-input);
+  --control-bg-on-gray: var(--evs-bg-input);
+  --text-color: var(--evs-text-primary);
+  --text-muted: var(--evs-text-muted);
+  --text-light: var(--evs-text-muted);
+  --heading-color: var(--evs-text-primary);
+  --border-color: var(--evs-border);
+  --dark-border-color: var(--evs-border);
+  --primary: var(--evs-accent);
+  --primary-color: var(--evs-accent);
+  --btn-primary: var(--evs-button-bg);
+  --link-color: var(--evs-accent);
+  --icon-stroke: var(--evs-text-primary);
+  --icon-fill-bg: var(--evs-bg-primary);
+  --disabled-control-bg: var(--evs-bg-surface);
+  --disabled-text-color: var(--evs-text-primary);
+  --input-disabled-bg: var(--evs-bg-surface);
+  --shadow-sm: var(--evs-shadow-sm);
+  --shadow-md: var(--evs-shadow-md);
+  --shadow-lg: var(--evs-shadow-lg);
+  --btn-default-hover-bg: color-mix(
+    in srgb,
+    var(--evs-text-primary) 8%,
+    var(--evs-bg-surface)
+  );
+  --btn-ghost-hover-bg: color-mix(
+    in srgb,
+    var(--evs-text-primary) 6%,
+    transparent
+  );
+  --focus-default: var(--evs-ring);
+  --font-stack: var(--evs-font-family);
+  --surface-menu-bar: var(--evs-bg-surface);
+  --surface-modal: var(--evs-bg-primary);
+  --surface-white: var(--evs-bg-primary);
+  --surface-cards: var(--evs-bg-surface);
+  --outline-gray-modals: var(--evs-border);
+  --sidebar-border-color: var(--evs-border);
+  --divider-color: var(--evs-border);
+  --sidebar-active-color: var(--evs-bg-primary);
+  --sidebar-hover-color: color-mix(
+    in srgb,
+    var(--evs-accent) 12%,
+    var(--evs-bg-surface)
+  );
+  --ink-gray-9: var(--evs-text-primary);
+  --ink-gray-8: var(--evs-text-primary);
+  --ink-gray-7: var(--evs-text-primary);
+  --ink-gray-6: var(--evs-text-primary);
+  --ink-gray-5: var(--evs-text-muted);
+  --ink-gray-4: var(--evs-text-muted);
+  --ink-gray-3: var(--evs-border);
+  --ink-gray-2: var(--evs-border);
+  --ink-gray-1: var(--evs-bg-surface);
+  --surface-gray-1: var(--evs-bg-surface);
+  --surface-gray-2: var(--evs-bg-surface);
+  --surface-gray-3: var(--evs-bg-surface);
+  --surface-gray-4: var(--evs-border);
+  --surface-gray-5: var(--evs-text-primary);
+  --surface-gray-6: var(--evs-text-primary);
+  --surface-gray-7: var(--evs-text-primary);
+  --outline-gray-1: var(--evs-border);
+  --outline-gray-2: var(--evs-border);
+  --outline-gray-3: var(--evs-border);
+  --awesomebar-focus-bg: var(--evs-bg-input);
+}
+
+html.evonav-skin-gills .navbar .nav-link,
+html.evonav-skin-gills .navbar .nav-link span,
+html.evonav-skin-gills .navbar .dropdown-help .nav-link {
+  color: var(--evs-text-primary) !important;
+}
+
+html.evonav-skin-gills .page-title .sidebar-toggle-btn,
+html.evonav-skin-gills .sidebar-toggle-btn {
+  --icon-stroke: var(--evs-text-primary) !important;
+}
+
+html.evonav-skin-gills .grid-static-col svg.icon,
+html.evonav-skin-gills .grid-static-col a svg {
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+html.evonav-skin-gills:not([data-theme="dark"]) .desk-alert .alert-message,
+html.evonav-skin-gills:not([data-theme="dark"]) .desk-alert .alert-title-container,
+html.evonav-skin-gills:not([data-theme="dark"]) .desk-alert .alert-subtitle,
+html.evonav-skin-gills:not([data-theme="dark"]) .desk-alert .next-action {
+  color: #1f2937 !important;
+}
+
+html.evonav-skin-gills:not([data-theme="dark"]) .desk-alert .alert-message-container .icon,
+html.evonav-skin-gills:not([data-theme="dark"]) .desk-alert .close .icon {
+  --icon-stroke: #1f2937 !important;
+  fill: #1f2937 !important;
+}
+
+html.evonav-skin-gills[data-theme="dark"] .desk-alert .alert-message,
+html.evonav-skin-gills[data-theme="dark"] .desk-alert .alert-title-container,
+html.evonav-skin-gills[data-theme="dark"] .desk-alert .alert-subtitle,
+html.evonav-skin-gills[data-theme="dark"] .desk-alert .next-action {
+  color: #f3f4f6 !important;
+}
+
+html.evonav-skin-gills[data-theme="dark"] .desk-alert .alert-message-container .icon,
+html.evonav-skin-gills[data-theme="dark"] .desk-alert .close .icon {
+  --icon-stroke: #f3f4f6 !important;
+  fill: #f3f4f6 !important;
+}
+
+html.evonav-skin-gills,
+html.evonav-skin-gills body,
+html.evonav-skin-gills .page-container,
+html.evonav-skin-gills .layout-main-section,
+html.evonav-skin-gills .layout-main,
+html.evonav-skin-gills .main-section,
+html.evonav-skin-gills .page-body,
+html.evonav-skin-gills .container,
+html.evonav-skin-gills .desk-page {
+  background-color: var(--evs-bg-primary) !important;
+  color: var(--evs-text-primary) !important;
+  font-family: var(--evs-font-family);
+  font-size: var(--evs-font-size-base);
+  font-weight: var(--evs-font-weight-base);
+  transition:
+    background-color var(--evs-transition-duration) var(--evs-ease),
+    color var(--evs-transition-duration) var(--evs-ease);
+}
+
+html.evonav-skin-gills .navbar,
+html.evonav-skin-gills header.navbar,
+html.evonav-skin-gills .navbar-expand,
+html.evonav-skin-gills .sticky-top,
+html.evonav-skin-gills .page-head,
+html.evonav-skin-gills .page-head-wrapper,
+html.evonav-skin-gills .sub-page-head,
+html.evonav-skin-gills .sidebar,
+html.evonav-skin-gills .layout-side-section,
+html.evonav-skin-gills .widget,
+html.evonav-skin-gills .card,
+html.evonav-skin-gills .list-row,
+html.evonav-skin-gills .ce-block {
+  background-color: var(--evs-bg-surface) !important;
+  color: var(--evs-text-primary) !important;
+  border-color: var(--evs-border) !important;
+}
+
+html.evonav-skin-gills .navbar,
+html.evonav-skin-gills header.navbar {
+  box-shadow: var(--evs-shadow-sm);
+  border-bottom: 1px solid var(--evs-border) !important;
+}
+
+html.evonav-skin-gills .widget,
+html.evonav-skin-gills .card {
+  box-shadow: var(--evs-shadow-xs);
+  border-radius: var(--evs-border-radius);
+  transition:
+    box-shadow var(--evs-transition-duration) var(--evs-ease),
+    transform var(--evs-transition-duration) var(--evs-ease),
+    border-color var(--evs-transition-duration) var(--evs-ease);
+}
+
+html.evonav-skin-gills .widget:hover,
+html.evonav-skin-gills .card:hover {
+  box-shadow: var(--evs-shadow-md);
+  border-color: color-mix(in srgb, var(--evs-accent) 30%, var(--evs-border)) !important;
+}
+
+html.evonav-skin-gills .dropdown-menu,
+html.evonav-skin-gills .popover,
+html.evonav-skin-gills .menu-popover {
+  background-color: var(--evs-bg-surface) !important;
+  border: 1px solid var(--evs-border) !important;
+  border-radius: var(--evs-border-radius) !important;
+  box-shadow: var(--evs-shadow-lg) !important;
+}
+
+html.evonav-skin-gills .modal-content,
+html.evonav-skin-gills .modal-header,
+html.evonav-skin-gills .modal-body,
+html.evonav-skin-gills .modal-footer {
+  background-color: var(--evs-bg-primary) !important;
+  border-color: var(--evs-border) !important;
+}
+
+html.evonav-skin-gills .modal-content {
+  border: 1px solid var(--evs-border) !important;
+  border-radius: var(--evs-border-radius) !important;
+  box-shadow: var(--evs-shadow-lg) !important;
+}
+
+html.evonav-skin-gills .modal .form-section,
+html.evonav-skin-gills .modal .form-column,
+html.evonav-skin-gills .modal .section-body,
+html.evonav-skin-gills .modal .form-layout,
+html.evonav-skin-gills .modal .form-page,
+html.evonav-skin-gills .modal .form-tabs-list,
+html.evonav-skin-gills .modal .form-tabs,
+html.evonav-skin-gills .modal .grid-row-edit-form,
+html.evonav-skin-gills .modal .frappe-control,
+html.evonav-skin-gills .modal .section-head,
+html.evonav-skin-gills .modal .form-dashboard,
+html.evonav-skin-gills .modal .std-form-layout {
+  background-color: transparent !important;
+}
+
+html.evonav-skin-gills .modal input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]),
+html.evonav-skin-gills .modal textarea,
+html.evonav-skin-gills .modal select,
+html.evonav-skin-gills .modal .form-control,
+html.evonav-skin-gills .modal .awesomplete > input {
+  background-color: var(--evs-bg-input) !important;
+  color: var(--evs-text-primary) !important;
+  border: 1px solid var(--evs-border) !important;
+}
+
+html.evonav-skin-gills .modal .like-disabled-input {
+  background-color: var(--evs-bg-surface) !important;
+  color: var(--evs-text-primary) !important;
+  border: 1px solid var(--evs-border) !important;
+}
+
+html.evonav-skin-gills .form-in-grid,
+html.evonav-skin-gills .grid-row-open .form-in-grid,
+html.evonav-skin-gills .form-in-grid .grid-form-body,
+html.evonav-skin-gills .form-in-grid .grid-form-heading,
+html.evonav-skin-gills .form-in-grid .form-area,
+html.evonav-skin-gills .form-in-grid .form-section,
+html.evonav-skin-gills .form-in-grid .form-column,
+html.evonav-skin-gills .form-in-grid .section-body {
+  background-color: var(--evs-bg-primary) !important;
+  color: var(--evs-text-primary) !important;
+}
+
+html.evonav-skin-gills .form-in-grid input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]),
+html.evonav-skin-gills .form-in-grid textarea,
+html.evonav-skin-gills .form-in-grid select,
+html.evonav-skin-gills .form-in-grid .form-control,
+html.evonav-skin-gills .form-in-grid .awesomplete > input {
+  background-color: var(--evs-bg-input) !important;
+  color: var(--evs-text-primary) !important;
+  border: 1px solid var(--evs-border) !important;
+}
+
+html.evonav-skin-gills .form-in-grid .like-disabled-input {
+  background-color: var(--evs-bg-surface) !important;
+  color: var(--evs-text-primary) !important;
+  border: 1px solid var(--evs-border) !important;
+}
+
+html.evonav-skin-gills .text-muted,
+html.evonav-skin-gills .small-label,
+html.evonav-skin-gills .description {
+  color: var(--evs-text-muted) !important;
+}
+
+html.evonav-skin-gills input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]),
+html.evonav-skin-gills textarea,
+html.evonav-skin-gills select,
+html.evonav-skin-gills .form-control,
+html.evonav-skin-gills .awesomplete > input {
+  background-color: var(--evs-bg-input);
+  color: var(--evs-text-primary);
+  border: 1px solid var(--evs-border);
+  border-radius: var(--evs-border-radius);
+  transition:
+    border-color var(--evs-transition-duration) var(--evs-ease),
+    box-shadow var(--evs-transition-duration) var(--evs-ease),
+    background-color var(--evs-transition-duration) var(--evs-ease);
+}
+
+html.evonav-skin-gills .like-disabled-input {
+  background-color: var(--evs-bg-surface);
+  color: var(--evs-text-primary);
+  border: 1px solid var(--evs-border);
+  border-radius: var(--evs-border-radius);
+}
+
+html.evonav-skin-gills input:hover,
+html.evonav-skin-gills textarea:hover,
+html.evonav-skin-gills select:hover,
+html.evonav-skin-gills .form-control:hover {
+  border-color: color-mix(in srgb, var(--evs-accent) 35%, var(--evs-border));
+}
+
+html.evonav-skin-gills input:focus,
+html.evonav-skin-gills textarea:focus,
+html.evonav-skin-gills select:focus,
+html.evonav-skin-gills .form-control:focus {
+  border-color: var(--evs-accent);
+  box-shadow: var(--evs-ring);
+  outline: none;
+}
+
+html.evonav-skin-gills .btn,
+html.evonav-skin-gills button.btn,
+html.evonav-skin-gills .btn-primary,
+html.evonav-skin-gills .btn-default,
+html.evonav-skin-gills .btn-secondary {
+  border-radius: var(--evs-border-radius);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition:
+    background-color var(--evs-transition-duration) var(--evs-ease),
+    color var(--evs-transition-duration) var(--evs-ease),
+    border-color var(--evs-transition-duration) var(--evs-ease),
+    transform var(--evs-transition-duration) var(--evs-ease),
+    box-shadow var(--evs-transition-duration) var(--evs-ease);
+}
+
+html.evonav-skin-gills .btn .icon,
+html.evonav-skin-gills .btn svg {
+  --icon-stroke: currentColor;
+  flex-shrink: 0;
+}
+
+html.evonav-skin-gills .btn:focus-visible,
+html.evonav-skin-gills button.btn:focus-visible {
+  box-shadow: var(--evs-ring-strong);
+  outline: none;
+}
+
+html.evonav-skin-gills .btn-primary,
+html.evonav-skin-gills .btn.btn-primary {
+  background-color: var(--evs-button-bg);
+  color: var(--evs-button-text);
+  border: 1px solid var(--evs-button-bg);
+  box-shadow: var(--evs-shadow-xs);
+}
+
+html.evonav-skin-gills .btn-primary:hover,
+html.evonav-skin-gills .btn.btn-primary:hover,
+html.evonav-skin-gills .btn-primary:focus {
+  background-color: var(--evs-button-hover-bg);
+  border-color: var(--evs-button-hover-bg);
+  color: var(--evs-button-text);
+  box-shadow: var(--evs-shadow-sm);
+}
+
+html.evonav-skin-gills .btn-primary-light,
+html.evonav-skin-gills .btn.btn-primary-light {
+  background-color: color-mix(in srgb, var(--evs-accent) 14%, var(--evs-bg-surface)) !important;
+  border: 1px solid color-mix(in srgb, var(--evs-accent) 38%, var(--evs-border)) !important;
+  color: var(--evs-text-primary) !important;
+  box-shadow: none !important;
+}
+
+html.evonav-skin-gills .btn-primary-light:hover,
+html.evonav-skin-gills .btn.btn-primary-light:hover {
+  background-color: color-mix(in srgb, var(--evs-accent) 22%, var(--evs-bg-surface)) !important;
+}
+
+html.evonav-skin-gills .btn-primary-light .icon,
+html.evonav-skin-gills .btn-primary-light svg {
+  --icon-stroke: var(--evs-text-primary);
+}
+
+html.evonav-skin-gills .btn-primary:active,
+html.evonav-skin-gills .btn.btn-primary:active,
+html.evonav-skin-gills .btn.btn-primary:active:focus {
+  background-color: var(--evs-button-hover-bg) !important;
+  border-color: var(--evs-button-hover-bg) !important;
+  color: var(--evs-button-text) !important;
+  box-shadow: var(--evs-shadow-xs) !important;
+  transform: translateY(1px);
+}
+
+html.evonav-skin-gills .btn-default,
+html.evonav-skin-gills .btn-secondary,
+html.evonav-skin-gills .btn.btn-default,
+html.evonav-skin-gills .btn.btn-secondary {
+  background-color: var(--evs-bg-surface);
+  color: var(--evs-text-primary);
+  border: 1px solid var(--evs-border);
+  box-shadow: none;
+}
+
+html.evonav-skin-gills .btn-default:hover,
+html.evonav-skin-gills .btn-secondary:hover,
+html.evonav-skin-gills .btn.btn-default:hover,
+html.evonav-skin-gills .btn.btn-secondary:hover {
+  background-color: var(--btn-default-hover-bg);
+  border-color: var(--evs-border);
+  color: var(--evs-text-primary);
+}
+
+html.evonav-skin-gills .btn.btn-default:active,
+html.evonav-skin-gills .btn.btn-secondary:active {
+  background-color: var(--btn-default-hover-bg) !important;
+  color: var(--evs-text-primary) !important;
+  border-color: var(--evs-border) !important;
+  box-shadow: none !important;
+  transform: translateY(1px);
+}
+
+html.evonav-skin-gills .btn.btn-ghost {
+  background-color: transparent;
+  color: var(--evs-text-primary);
+  border: 1px solid transparent;
+}
+
+html.evonav-skin-gills .btn.btn-ghost:hover,
+html.evonav-skin-gills .btn.btn-ghost:active {
+  background-color: var(--btn-ghost-hover-bg) !important;
+  color: var(--evs-text-primary) !important;
+}
+
+html.evonav-skin-gills .btn.btn-danger {
+  color: #ffffff;
+  border: 1px solid transparent;
+}
+
+html.evonav-skin-gills .btn.btn-danger:hover,
+html.evonav-skin-gills .btn.btn-danger:active {
+  color: #ffffff !important;
+  filter: brightness(0.92);
+}
+
+html.evonav-skin-gills .btn:disabled,
+html.evonav-skin-gills .btn.disabled,
+html.evonav-skin-gills .btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: none;
+}
+
+html.evonav-skin-gills .btn:disabled:hover,
+html.evonav-skin-gills .btn.disabled:hover,
+html.evonav-skin-gills .btn[disabled]:hover {
+  background-color: var(--evs-bg-surface);
+  border-color: var(--evs-border);
+  color: var(--evs-text-primary);
+}
+
+html.evonav-skin-gills .btn-primary:disabled:hover,
+html.evonav-skin-gills .btn.btn-primary[disabled]:hover {
+  background-color: var(--evs-button-bg);
+  border-color: var(--evs-button-bg);
+  color: var(--evs-button-text);
+}
+
+html.evonav-skin-gills .btn.icon-btn {
+  gap: 0;
+  aspect-ratio: 1 / 1;
+}
+
+html.evonav-skin-gills a,
+html.evonav-skin-gills .text-primary,
+html.evonav-skin-gills .link-primary {
+  color: var(--evs-accent);
+  transition: color var(--evs-transition-duration) var(--evs-ease);
+}
+
+html.evonav-skin-gills a:hover,
+html.evonav-skin-gills .link-primary:hover {
+  color: var(--evs-accent-hover);
+}
+
+html.evonav-skin-gills input::placeholder,
+html.evonav-skin-gills textarea::placeholder,
+html.evonav-skin-gills .form-control::placeholder,
+html.evonav-skin-gills .awesomplete > input::placeholder {
+  color: var(--evs-text-muted) !important;
+  opacity: 0.85;
+}
+
+html.evonav-skin-gills table,
+html.evonav-skin-gills .table,
+html.evonav-skin-gills table.table {
+  background-color: var(--evs-bg-primary) !important;
+  color: var(--evs-text-primary) !important;
+  border-color: var(--evs-border) !important;
+}
+
+html.evonav-skin-gills table thead,
+html.evonav-skin-gills .table thead,
+html.evonav-skin-gills table thead th,
+html.evonav-skin-gills .table thead th,
+html.evonav-skin-gills .dt-header,
+html.evonav-skin-gills .dt-header-cell,
+html.evonav-skin-gills .grid-heading-row,
+html.evonav-skin-gills .grid-heading-row .static-area {
+  background-color: var(--evs-bg-surface) !important;
+  color: var(--evs-text-primary) !important;
+  border-color: var(--evs-border) !important;
+  font-weight: 600;
+}
+
+html.evonav-skin-gills table td,
+html.evonav-skin-gills table th,
+html.evonav-skin-gills .table td,
+html.evonav-skin-gills .table th,
+html.evonav-skin-gills .dt-cell,
+html.evonav-skin-gills .dt-cell__content,
+html.evonav-skin-gills .grid-static-col,
+html.evonav-skin-gills .grid-row .data-row .static-area {
+  color: var(--evs-text-primary) !important;
+  border-color: var(--evs-border) !important;
+}
+
+html.evonav-skin-gills table tr,
+html.evonav-skin-gills .table tr,
+html.evonav-skin-gills .dt-row,
+html.evonav-skin-gills .grid-row {
+  border-color: var(--evs-border) !important;
+}
+
+html.evonav-skin-gills table tbody tr:hover,
+html.evonav-skin-gills .table tbody tr:hover,
+html.evonav-skin-gills .dt-row:hover,
+html.evonav-skin-gills .grid-row:hover {
+  background-color: color-mix(in srgb, var(--evs-accent) 10%, transparent) !important;
+}
+
+html.evonav-skin-gills .table-striped tbody tr:nth-of-type(odd),
+html.evonav-skin-gills .dt-row-striped {
+  background-color: color-mix(in srgb, var(--evs-bg-surface) 50%, var(--evs-bg-primary)) !important;
+}
+
+html.evonav-skin-gills .dt-instance-1,
+html.evonav-skin-gills .dt-scrollable,
+html.evonav-skin-gills .dt-row-filter,
+html.evonav-skin-gills .datatable {
+  background-color: var(--evs-bg-primary) !important;
+  color: var(--evs-text-primary) !important;
+  border-color: var(--evs-border) !important;
+}
+
+html.evonav-skin-gills .list-row,
+html.evonav-skin-gills .list-row-container,
+html.evonav-skin-gills .list-subject {
+  color: var(--evs-text-primary) !important;
+  border-color: var(--evs-border) !important;
+}
+
+html.evonav-skin-gills .list-row:hover,
+html.evonav-skin-gills .list-row-container:hover,
+html.evonav-skin-gills .dropdown-item:hover,
+html.evonav-skin-gills .menu-item:hover,
+html.evonav-skin-gills .nav-link:hover,
+html.evonav-skin-gills .sidebar-item:not(.active-sidebar):not(.selected):hover,
+html.evonav-skin-gills .standard-sidebar-item:not(.active-sidebar):not(.selected):hover,
+html.evonav-skin-gills .desk-sidebar-item:not(.active-sidebar):not(.selected):hover {
+  background-color: color-mix(in srgb, var(--evs-accent) 10%, transparent) !important;
+  color: var(--evs-text-primary) !important;
+}
+
+html.evonav-skin-gills .standard-sidebar-item.active-sidebar,
+html.evonav-skin-gills .sidebar-item.active-sidebar,
+html.evonav-skin-gills .sidebar-item.selected,
+html.evonav-skin-gills .standard-sidebar-item.selected,
+html.evonav-skin-gills .desk-sidebar-item.selected {
+  background-color: color-mix(in srgb, var(--evs-accent) 18%, transparent) !important;
+  color: var(--evs-accent) !important;
+  font-weight: 600;
+}
+
+html.evonav-skin-gills ::selection {
+  background-color: color-mix(in srgb, var(--evs-accent) 30%, transparent);
+  color: var(--evs-text-primary);
+}
+
+html.evonav-skin-gills ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html.evonav-skin-gills ::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--evs-accent) 35%, transparent);
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background-color var(--evs-transition-duration) var(--evs-ease);
+}
+
+html.evonav-skin-gills ::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--evs-accent) 55%, transparent);
+}
+
+html.evonav-skin-gills ::-webkit-scrollbar-track {
+  background-color: var(--evs-bg-surface);
+}
+
+html.evonav-skin-gills {
+  scrollbar-color: color-mix(in srgb, var(--evs-accent) 35%, transparent)
+    var(--evs-bg-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.evonav-skin-gills *,
+  html.evonav-skin-gills *::before,
+  html.evonav-skin-gills *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+}
+}
+
+
+/* ==== ported: nexus_theme sidebar_skin.bundle.css (Frappe v16 solid sidebar) ==== */
+
+html.evonav-skin-gills .body-sidebar {
+  background-color: var(--evs-sidebar-bg) !important;
+  color: var(--evs-sidebar-text);
+  --surface-menu-bar: var(--evs-sidebar-bg);
+  --sidebar-hover-color: color-mix(in srgb, var(--evs-sidebar-text) 12%, transparent);
+  --sidebar-active-color: var(--evs-sidebar-active-bg);
+  --sidebar-border-color: color-mix(in srgb, var(--evs-sidebar-text) 14%, var(--evs-sidebar-bg));
+  --icon-stroke: var(--evs-sidebar-text);
+  --text-color: var(--evs-sidebar-text);
+  --text-muted: color-mix(in srgb, var(--evs-sidebar-text) 78%, transparent);
+  --ink-gray-9: var(--evs-sidebar-text);
+  --ink-gray-8: var(--evs-sidebar-text);
+  --ink-gray-7: var(--evs-sidebar-text);
+  --ink-gray-6: var(--evs-sidebar-text);
+  --ink-gray-5: color-mix(in srgb, var(--evs-sidebar-text) 78%, transparent);
+  --ink-gray-4: color-mix(in srgb, var(--evs-sidebar-text) 70%, transparent);
+  --ink-gray-2: color-mix(in srgb, var(--evs-sidebar-text) 30%, transparent);
+  border-right-color: var(--sidebar-border-color) !important;
+}
+
+html.evonav-skin-gills .body-sidebar .standard-sidebar-item .item-anchor,
+html.evonav-skin-gills .body-sidebar .sidebar-item-label,
+html.evonav-skin-gills .body-sidebar .sidebar-header,
+html.evonav-skin-gills .body-sidebar .header-title,
+html.evonav-skin-gills .body-sidebar .onboarding-sidebar,
+html.evonav-skin-gills .body-sidebar .sidebar-user-button,
+html.evonav-skin-gills .body-sidebar .collapse-sidebar-link {
+  color: var(--evs-sidebar-text) !important;
+}
+
+html.evonav-skin-gills .body-sidebar .header-subtitle,
+html.evonav-skin-gills .body-sidebar .sidebar-user-button .text-secondary,
+html.evonav-skin-gills .body-sidebar .section-break,
+html.evonav-skin-gills .body-sidebar .section-break .sidebar-item-label {
+  color: var(--evs-sidebar-text) !important;
+  opacity: 0.8;
+}
+
+html.evonav-skin-gills .body-sidebar .divider {
+  border-top-color: var(--sidebar-border-color);
+}
+
+html.evonav-skin-gills .body-sidebar .standard-sidebar-item:not(.active-sidebar):not(.selected):hover,
+html.evonav-skin-gills .body-sidebar .sidebar-header:not(.active-sidebar):hover {
+  background-color: color-mix(in srgb, var(--evs-sidebar-text) 12%, transparent) !important;
+  color: var(--evs-sidebar-text) !important;
+}
+
+html.evonav-skin-gills .body-sidebar .standard-sidebar-item.active-sidebar,
+html.evonav-skin-gills .body-sidebar .sidebar-header.active-sidebar {
+  background-color: var(--evs-sidebar-active-bg) !important;
+  color: var(--evs-sidebar-text) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--evs-sidebar-text) 22%, transparent);
+  font-weight: 600;
+}
+
+html.evonav-skin-gills .body-sidebar .standard-sidebar-item.active-sidebar .item-anchor,
+html.evonav-skin-gills .body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-label {
+  color: var(--evs-sidebar-text) !important;
+}
+
+html.evonav-skin-gills .body-sidebar .sidebar-toggle-btn {
+  background: var(--evs-sidebar-bg) !important;
+  border-color: var(--sidebar-border-color) !important;
+  color: var(--evs-sidebar-text) !important;
+  --icon-stroke: var(--evs-sidebar-text) !important;
+}
+
+html.evonav-skin-gills .body-sidebar .sidebar-toggle-btn:hover {
+  background: var(--evs-sidebar-active-bg) !important;
+}
+
+html.evonav-skin-gills .body-sidebar .notifications-list,
+html.evonav-skin-gills .body-sidebar .dropdown-menu,
+html.evonav-skin-gills .body-sidebar .frappe-menu,
+html.evonav-skin-gills .body-sidebar .popover,
+html.evonav-skin-gills .body-sidebar .btn {
+  color: var(--evs-text-primary);
+  --icon-stroke: var(--evs-text-primary);
+  --text-color: var(--evs-text-primary);
+  --text-muted: var(--evs-text-muted);
+  --ink-gray-9: var(--evs-text-primary);
+  --ink-gray-8: var(--evs-text-primary);
+  --ink-gray-7: var(--evs-text-primary);
+  --ink-gray-6: var(--evs-text-primary);
+  --ink-gray-5: var(--evs-text-muted);
+  --ink-gray-4: var(--evs-text-muted);
+  --ink-gray-2: var(--evs-border);
+  --sidebar-hover-color: color-mix(in srgb, var(--evs-accent) 12%, var(--evs-bg-surface));
+}
+
+html.evonav-skin-gills .body-sidebar .btn-primary {
+  color: var(--evs-button-text);
+}
+
+
+/* ---- Phones: closed sidebar (< 576 px) ----
+   With the sidebar closed, v16 keeps a full-height .body-sidebar strip; a
+   solid skin would paint it as a coloured bar over the page. Same fix as
+   evonav_phone_sidebar_v1.css (0.3.1), keyed on the skin instead of nexus. */
+@media (max-width: 575.98px) {
+  html.evonav-skin-gills .body-sidebar-container:not(.expanded) .body-sidebar {
+    background-color: transparent !important;
+    background-image: none !important;
+    border-right-color: transparent !important;
+  }
+  html.evonav-skin-gills .body-sidebar-container:not(.expanded) .body-sidebar::before {
+    opacity: 0;
+  }
+}

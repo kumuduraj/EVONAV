@@ -16,7 +16,17 @@
   "enable_login_style",
   "login_headline",
   "login_subline",
-  "login_accent_color"
+  "login_accent_color",
+  "section_skin",
+  "skin",
+  "skin_status",
+  "appearance_roles",
+  "column_break_skin",
+  "default_roles",
+  "default_variant",
+  "default_mode",
+  "section_preset",
+  "active_preset"
  ],
  "fields": [
   {
@@ -96,11 +106,74 @@
    "fieldtype": "Color",
    "label": "Accent Colour",
    "description": "Hex colour for the button, focus ring and panel (#rgb or #rrggbb). Empty = near-black."
+  },
+  {
+   "fieldname": "section_skin",
+   "fieldtype": "Section Break",
+   "label": "Skin",
+   "description": "Optional, off by default. A fixed Desk skin (Gills: Charcoal / Teal variants, light + dark), not a theme editor. Only active while nexus_theme is NOT installed on the site. Mode comes from each user's Light / Dark / Automatic setting."
+  },
+  {
+   "default": "None",
+   "fieldname": "skin",
+   "fieldtype": "Select",
+   "label": "Skin",
+   "options": "None\nGills"
+  },
+  {
+   "depends_on": "eval:doc.skin && doc.skin != 'None'",
+   "fieldname": "skin_status",
+   "fieldtype": "HTML",
+   "label": "Skin Status"
+  },
+  {
+   "depends_on": "eval:doc.skin && doc.skin != 'None'",
+   "fieldname": "appearance_roles",
+   "fieldtype": "Small Text",
+   "label": "Appearance Roles",
+   "description": "One role per line. Users with any of them get Appearance (mode + variant) in the sidebar header menu. Empty = every desk user."
+  },
+  {
+   "fieldname": "column_break_skin",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.skin && doc.skin != 'None'",
+   "fieldname": "default_roles",
+   "fieldtype": "Small Text",
+   "label": "Default Roles",
+   "description": "While a preset is active: users with any of these roles get the default variant / mode once (on User insert / update and on preset apply). Users with System Manager are never touched."
+  },
+  {
+   "depends_on": "eval:doc.skin && doc.skin != 'None'",
+   "fieldname": "default_variant",
+   "fieldtype": "Select",
+   "label": "Default Variant",
+   "options": "\nCharcoal\nTeal"
+  },
+  {
+   "depends_on": "eval:doc.skin && doc.skin != 'None'",
+   "fieldname": "default_mode",
+   "fieldtype": "Select",
+   "label": "Default Mode",
+   "options": "\nLight\nDark\nAutomatic"
+  },
+  {
+   "fieldname": "section_preset",
+   "fieldtype": "Section Break",
+   "label": "Preset"
+  },
+  {
+   "fieldname": "active_preset",
+   "fieldtype": "Data",
+   "label": "Active Preset",
+   "read_only": 1,
+   "description": "Set by Apply Preset (evonav.presets.apply)."
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-07 12:00:00.000000",
+ "modified": "2026-12-07 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "Evonav",
  "name": "Evonav Settings",

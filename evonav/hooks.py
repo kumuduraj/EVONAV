@@ -11,7 +11,8 @@ app_license = "MIT"
 # README for why we don't put the payload directly in app_include_js.
 # ─────────────────────────────────────────────────────────────────────────────
 app_include_js = [
-    "/assets/evonav/js/evonav_loader_v2.js",
+    # 0.4.0: v3 also injects the skin payload
+    "/assets/evonav/js/evonav_loader_v3.js",
 ]
 
 app_include_css = [
@@ -38,6 +39,19 @@ update_website_context = "evonav.website.update_website_context"
 # ─────────────────────────────────────────────────────────────────────────────
 extend_bootinfo = "evonav.boot.get_bootinfo"
 
+# 0.4.0: "Appearance" (skin mode + variant) in the sidebar header menu. Navbar Settings row,
+# synced by migrate; its condition hides it unless the skin is active for this user.
+standard_navbar_items = [
+    {
+        "item_label": "Appearance",
+        "item_type": "Action",
+        "action": "evonav.open_appearance()",
+        "icon": "palette",
+        "condition": "!!(frappe.boot.evonav_skin && frappe.boot.evonav_skin.appearance_menu && window.evonav && evonav.open_appearance)",
+        "is_standard": 1,
+    },
+]
+
 # ─────────────────────────────────────────────────────────────────────────────
 # Workspace icon sync — on every Workspace save, sync the custom icon field
 # to the standard icon field and clear cache so the sidebar refreshes.
@@ -45,7 +59,12 @@ extend_bootinfo = "evonav.boot.get_bootinfo"
 doc_events = {
     "Workspace": {
         "on_update": "evonav.overrides.workspace_icon_sync.on_workspace_update",
-    }
+    },
+    # 0.4.0: preset skin defaults for matching users (never System Managers)
+    "User": {
+        "after_insert": "evonav.skin.on_user_change",
+        "on_update": "evonav.skin.on_user_change",
+    },
 }
 
 # ─────────────────────────────────────────────────────────────────────────────

@@ -20,6 +20,13 @@ class EvonavSettings(Document):
                         _("Row {0}: Role {1} does not exist").format(rule.idx, frappe.bold(role))
                     )
 
+        for field in ("appearance_roles", "default_roles"):
+            value = normalize_lines(self.get(field) or "")
+            self.set(field, value)
+            for role in value.splitlines():
+                if not frappe.db.exists("Role", role):
+                    frappe.throw(_("{0}: Role {1} does not exist").format(self.meta.get_label(field), frappe.bold(role)))
+
         if self.login_accent_color:
             self.login_accent_color = self.login_accent_color.strip()
             if not normalize_hex(self.login_accent_color):

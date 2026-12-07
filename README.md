@@ -56,11 +56,88 @@ Frappe Desk tweaks for workspace icons and navbar items.
    active (`html[data-app-theme][data-sidebar-style]`); without nexus_theme
    it matches nothing.
 
+6. **Gills Skin** (0.4.0, opt-in, off by default) — `Evonav Settings > Skin`
+   = *None* / *Gills*. A fixed CSS skin with predefined Gills variants, not a
+   theme engine: no user colours, no editor.
+   - `evonav_skin_gills_v1.css`: Frappe v16 CSS variables for light and dark,
+     values from the Gills Theme Definitions on dash (Gills Charcoal = light,
+     charcoal sidebar; Gills Teal = light, teal sidebar; Gills Dark = dark).
+     Mapping and component rules ported from nexus_theme 2.1.2 (MIT, see
+     `THIRD_PARTY_NOTICES.md`), every rule scoped to `html.evonav-skin-gills`.
+     Includes the closed-sidebar phone fix (no nexus dependency).
+   - **Mode** = Frappe's own `User.desk_theme` (Light / Dark / Automatic).
+     **Variant** (Charcoal / Teal; only the light sidebar differs) = a per-user
+     default owned by evonav (`evonav_skin_variant`), applied as a body class.
+   - Delivered through bootinfo: `evonav_loader_v3.js` injects the CSS and
+     `evonav_skin_payload.js`, so nothing loads on sites with Skin = None.
+   - **Active only while nexus_theme is NOT installed.** With nexus_theme on a
+     site, nexus owns the look; Skin = Gills is stored but stays off (Evonav
+     Settings shows why). Removing nexus_theme switches the skin on.
+   - **Appearance** row in the sidebar header menu (a `standard_navbar_items`
+     Navbar Settings row; its condition hides it unless the skin is active and
+     the user holds one of *Appearance Roles*, empty = every desk user): Mode
+     and Variant, applied without reload and kept after reload. The v16 user
+     (avatar) menu is fixed in Frappe's sidebar.js and has no extension point,
+     so the entry sits in the header menu, beside slprod's *Change Password*.
+   - **Default Roles / Default Variant / Default Mode**: while a preset is
+     active (and the skin is active), users with one of the roles get the
+     default once — on User insert / update and on preset apply — marked with
+     `evonav_skin_defaults_applied`, so their own later choice is never
+     overridden. Users with System Manager are never touched.
+
+7. **Presets** (0.4.0) — `evonav/presets/<name>.json` + `presets/assets/`
+   (logo files). A preset holds Evonav Settings (hide list, role hide rules,
+   Login Style, Skin, Appearance and default rules), Navbar / Website Settings
+   logos and app name, System Settings `allow_login_using_user_name`, and
+   nexus Theme Definitions (applied only where nexus_theme is installed,
+   skipped with a warning otherwise). Never users, passwords, Role / Module
+   Profiles or Property Setters (those belong to the business app, e.g.
+   slprod). Nothing is applied on install or migrate.
+   ```
+   bench --site X execute evonav.presets.apply --kwargs "{'name': 'gills', 'dry_run': 1}"
+   bench --site X execute evonav.presets.apply --kwargs "{'name': 'gills', 'dry_run': 0}"
+   bench --site X execute evonav.presets.export --kwargs "{'name': 'gills'}"
+   ```
+   `apply` is idempotent: it prints a diff (section, field, now, after),
+   writes nothing with `dry_run`, and re-checks itself after applying.
+   `export` writes sorted, stable JSON and only touches files whose content
+   changed, so a look change is a clean git diff. *Apply Preset* in Evonav
+   Settings (System Manager) shows the same diff and asks before applying.
+
+## New Gills site
+
+Passwords never as command-line arguments: generate them inside Python /
+bench code or read them from a file (rajerp, `chmod 600`).
+
+1. Create the database and site (DB name/password and Administrator password
+   generated into a 600 file; the site is created with
+   `frappe.installer` from Python reading that file).
+2. `bench --site S install-app erpnext`, run the setup wizard
+   (`frappe.desk.page.setup_wizard.setup_wizard.setup_complete`), then
+   `bench --site S install-app slprod` and `bench --site S install-app evonav`.
+3. `bench --site S backup --with-files` and, in the same step, any migrate.
+4. `bench --site S execute evonav.presets.apply --kwargs "{'name': 'gills', 'dry_run': 1}"`
+   — read the diff — then the same with `'dry_run': 0`.
+5. Create users with the *Production User* / *Production Manager* role
+   profiles (slprod); they get Charcoal + Automatic from the preset rule.
+6. Do not install nexus_theme (the skin is off while it is installed).
+
+## Changing the look
+
+Change it in the UI on one site (Evonav Settings, Navbar / Website Settings
+logos, …) → `bench --site S execute evonav.presets.export --kwargs "{'name': 'gills'}"`
+→ review `git diff` in apps/evonav → commit → push → on each other site
+`evonav.presets.apply` (dry run first). The skin's colours are fixed in
+`evonav_skin_gills_v1.css`; changing them is a code change with a new file
+name (`_v2`).
+
 ## Asset filenames
 
 nginx caches `/assets` for a year, so changed asset files get a new name:
 0.2.0 ships `evonav_loader_v2.js` and `navbar_hide_v2.css`; 0.3.0 adds
-`evonav_login_v2.css`; 0.3.1 adds `evonav_phone_sidebar_v1.css`. Rename again on the next change to any of them.
+`evonav_login_v2.css`; 0.3.1 adds `evonav_phone_sidebar_v1.css`; 0.4.0 replaces the loader with `evonav_loader_v3.js` and adds
+`evonav_skin_gills_v1.css` (inlined through bootinfo, so the name is for consistency). Rename again on the next
+change to any of them.
 
 ## Configuration
 
