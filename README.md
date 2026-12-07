@@ -47,11 +47,20 @@ Frappe Desk tweaks for workspace icons and navbar items.
      *Apply to Login & Website*; use one login style.
    - Layout adapted from fizmoh-theme (MIT); see `THIRD_PARTY_NOTICES.md`.
 
+5. **Phone sidebar fix** (0.3.1) — `evonav_phone_sidebar_v1.css`. Below
+   576 px Frappe hides the closed sidebar drawer by making it transparent;
+   nexus_theme's Tinted / Solid / Gradient sidebar skins set the background
+   with `!important`, which left a solid 224 px block over the page on
+   phones. The rule restores the transparent closed drawer. It only applies
+   under 576 px, with the sidebar closed, while a nexus_theme sidebar skin is
+   active (`html[data-app-theme][data-sidebar-style]`); without nexus_theme
+   it matches nothing.
+
 ## Asset filenames
 
 nginx caches `/assets` for a year, so changed asset files get a new name:
 0.2.0 ships `evonav_loader_v2.js` and `navbar_hide_v2.css`; 0.3.0 adds
-`evonav_login_v2.css`. Rename again on the next change to any of them.
+`evonav_login_v2.css`; 0.3.1 adds `evonav_phone_sidebar_v1.css`. Rename again on the next change to any of them.
 
 ## Configuration
 

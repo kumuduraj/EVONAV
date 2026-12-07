@@ -16,6 +16,8 @@ app_include_js = [
 
 app_include_css = [
     "/assets/evonav/css/navbar_hide_v2.css",
+    # 0.3.1: phones only (< 576 px, sidebar closed, nexus_theme skin active)
+    "/assets/evonav/css/evonav_phone_sidebar_v1.css",
 ]
 
 # ─────────────────────────────────────────────────────────────────────────────
