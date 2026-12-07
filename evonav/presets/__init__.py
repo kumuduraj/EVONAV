@@ -352,8 +352,11 @@ def apply(name="gills", dry_run=1):
 
 def _print(name, changes, warnings, dry_run):
     print(f"preset {name} ({'dry run' if dry_run else 'apply'}): {len(changes)} changes")
+    def flat(value):
+        return str(value).replace("\n", " | ")
+
     for c in changes:
-        print(f"  {c['section']:<34} {c['field']:<28} {str(c['old'])[:40]!s:<42} -> {str(c['new'])[:60]}")
+        print(f"  {c['section']:<34} {c['field']:<28} {flat(c['old'])[:40]:<42} -> {flat(c['new'])[:60]}")
     for w in warnings:
         print(f"  warning: {w}")
 

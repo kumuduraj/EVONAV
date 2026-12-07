@@ -1,0 +1,171 @@
+{
+ "evonav_settings": {
+  "appearance_roles": "Production User\nProduction Manager\nSystem Manager",
+  "default_mode": "Automatic",
+  "default_roles": "Production User\nProduction Manager",
+  "default_variant": "Charcoal",
+  "enable_icon_sync": 1,
+  "enable_login_style": 1,
+  "enable_navbar_hide": 1,
+  "login_accent_color": "#ec1f27",
+  "login_headline": "Gills International",
+  "login_subline": "Production Management",
+  "navbar_hide_labels": null,
+  "skin": "Gills"
+ },
+ "navbar_settings": {
+  "app_logo": "/files/gills-full.png"
+ },
+ "nexus_theme_definitions": {
+  "gills": {
+   "accent": "#ec1f27",
+   "accent_hover": "#c91a21",
+   "bg_input": "#ffffff",
+   "bg_primary": "#ffffff",
+   "bg_surface": "#f6f7f9",
+   "border": "#d8dce2",
+   "border_radius": "8px",
+   "button_bg": "#ec1f27",
+   "button_hover_bg": "#c91a21",
+   "button_text": "#ffffff",
+   "enable_hover_lift": 0,
+   "font_family": "\"InterVariable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+   "font_size_base": "14px",
+   "font_weight_base": 400,
+   "icon_tints": 0,
+   "is_dark": 0,
+   "is_default": 0,
+   "is_public": 1,
+   "sidebar_active_bg": null,
+   "sidebar_bg": "#0f766e",
+   "sidebar_pattern": 0,
+   "sidebar_style": "Solid",
+   "sidebar_text": null,
+   "text_muted": "#59636e",
+   "text_primary": "#1f2328",
+   "theme_name": "Gills Teal",
+   "transition_duration": "150ms"
+  },
+  "gills-charcoal": {
+   "accent": "#ec1f27",
+   "accent_hover": "#c91a21",
+   "bg_input": "#ffffff",
+   "bg_primary": "#ffffff",
+   "bg_surface": "#f6f7f9",
+   "border": "#d8dce2",
+   "border_radius": "8px",
+   "button_bg": "#ec1f27",
+   "button_hover_bg": "#c91a21",
+   "button_text": "#ffffff",
+   "enable_hover_lift": 0,
+   "font_family": "\"InterVariable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+   "font_size_base": "14px",
+   "font_weight_base": 400,
+   "icon_tints": 0,
+   "is_dark": 0,
+   "is_default": 0,
+   "is_public": 1,
+   "sidebar_active_bg": null,
+   "sidebar_bg": "#1f2328",
+   "sidebar_pattern": 0,
+   "sidebar_style": "Solid",
+   "sidebar_text": null,
+   "text_muted": "#59636e",
+   "text_primary": "#1f2328",
+   "theme_name": "Gills Charcoal",
+   "transition_duration": "150ms"
+  },
+  "gills-dark": {
+   "accent": "#f2545b",
+   "accent_hover": "#f47a7f",
+   "bg_input": "#24272d",
+   "bg_primary": "#17181c",
+   "bg_surface": "#1f2126",
+   "border": "#2e3138",
+   "border_radius": "8px",
+   "button_bg": "#ec1f27",
+   "button_hover_bg": "#c91a21",
+   "button_text": "#ffffff",
+   "enable_hover_lift": 0,
+   "font_family": "\"InterVariable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+   "font_size_base": "14px",
+   "font_weight_base": 400,
+   "icon_tints": 0,
+   "is_dark": 1,
+   "is_default": 0,
+   "is_public": 1,
+   "sidebar_active_bg": null,
+   "sidebar_bg": "#111317",
+   "sidebar_pattern": 0,
+   "sidebar_style": "Solid",
+   "sidebar_text": null,
+   "text_muted": "#a2a6ad",
+   "text_primary": "#e7e8ea",
+   "theme_name": "Gills Dark",
+   "transition_duration": "150ms"
+  }
+ },
+ "preset": "gills",
+ "role_hide_rules": [
+  {
+   "exempt_roles": "System Manager",
+   "label": "ERPNext",
+   "target": "Desk Tile"
+  },
+  {
+   "exempt_roles": "System Manager",
+   "label": "Nexus Theme",
+   "target": "Desk Tile"
+  },
+  {
+   "exempt_roles": "System Manager",
+   "label": "Apps",
+   "target": "Menu Item"
+  },
+  {
+   "exempt_roles": "System Manager",
+   "label": "Help",
+   "target": "Menu Item"
+  },
+  {
+   "exempt_roles": "System Manager",
+   "label": "About",
+   "target": "Menu Item"
+  },
+  {
+   "exempt_roles": "System Manager",
+   "label": "Frappe Support",
+   "target": "Menu Item"
+  },
+  {
+   "exempt_roles": "System Manager",
+   "label": "Reset Desktop Layout",
+   "target": "Menu Item"
+  },
+  {
+   "exempt_roles": "System Manager",
+   "label": "Edit Sidebar",
+   "target": "Menu Item"
+  },
+  {
+   "exempt_roles": "System Manager",
+   "label": "Theme Studio",
+   "target": "Menu Item"
+  },
+  {
+   "exempt_roles": "System Manager",
+   "label": "Sound Settings",
+   "target": "Menu Item"
+  }
+ ],
+ "system_settings": {
+  "allow_login_using_user_name": 1
+ },
+ "website_settings": {
+  "app_logo": "/files/gills-icon.png",
+  "app_name": "Gills",
+  "banner_image": "/files/gills-icon.png",
+  "favicon": "/files/gills-icon.png",
+  "splash_image": "/files/gills-icon.png"
+ }
+}
