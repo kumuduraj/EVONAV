@@ -114,11 +114,6 @@
   },
   {
    "exempt_roles": "System Manager",
-   "label": "Nexus Theme",
-   "target": "Desk Tile"
-  },
-  {
-   "exempt_roles": "System Manager",
    "label": "Apps",
    "target": "Menu Item"
   },
@@ -145,16 +140,6 @@
   {
    "exempt_roles": "System Manager",
    "label": "Edit Sidebar",
-   "target": "Menu Item"
-  },
-  {
-   "exempt_roles": "System Manager",
-   "label": "Theme Studio",
-   "target": "Menu Item"
-  },
-  {
-   "exempt_roles": "System Manager",
-   "label": "Sound Settings",
    "target": "Menu Item"
   }
  ],
