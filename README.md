@@ -60,12 +60,17 @@ Frappe Desk tweaks for workspace icons and navbar items.
 6. **Gills Skin** (0.4.0, opt-in, off by default) — `Evonav Settings > Skin`
    = *None* / *Gills*. A fixed CSS skin with predefined Gills variants, not a
    theme engine: no user colours, no editor.
-   - `evonav_skin_gills_v1.css`: Frappe v16 CSS variables for light and dark,
+   - `evonav_skin_gills_v2.css`: Frappe v16 CSS variables for light and dark,
      values from the Gills Theme Definitions on dash (Gills Charcoal = light,
      charcoal sidebar; Gills Teal = light, teal sidebar; Gills Dark = dark).
      Mapping and component rules ported from nexus_theme 2.1.2 (MIT, see
      `THIRD_PARTY_NOTICES.md`), every rule scoped to `html.evonav-skin-gills`.
      Includes the closed-sidebar phone fix (no nexus dependency).
+     Table headers (0.4.3): the skin colours Frappe's own headers only —
+     Bootstrap `.table` headers, the datatable header and the form grid
+     heading. A plain `<table>` gets just the thead row colour, so an app's
+     own `th` classes (e.g. slprod's dashboard day columns) show without
+     `!important`; datatable header text inherits from its header cell.
    - **Mode** = Frappe's own `User.desk_theme` (Light / Dark / Automatic).
      **Variant** (Charcoal / Teal; only the light sidebar differs) = a per-user
      default owned by evonav (`evonav_skin_variant`), applied as a body class.
@@ -134,8 +139,8 @@ Change it in the UI on one site (Evonav Settings, Navbar / Website Settings
 logos, …) → `bench --site S execute evonav.presets.export --kwargs "{'name': 'gills'}"`
 → review `git diff` in apps/evonav → commit → push → on each other site
 `evonav.presets.apply` (dry run first). The skin's colours are fixed in
-`evonav_skin_gills_v1.css`; changing them is a code change with a new file
-name (`_v2`).
+`evonav_skin_gills_v2.css`; changing them is a code change with a new file
+name (`_v3`).
 
 ## Asset filenames
 
@@ -143,7 +148,8 @@ nginx caches `/assets` for a year, so changed asset files get a new name:
 0.2.0 ships `evonav_loader_v2.js` and `navbar_hide_v2.css`; 0.3.0 adds
 `evonav_login_v2.css`; 0.3.1 adds `evonav_phone_sidebar_v1.css`; 0.4.0 replaces the loader with `evonav_loader_v3.js` and adds
 `evonav_skin_gills_v1.css` (inlined through bootinfo, so the name is for consistency); 0.4.2 replaces
-`evonav_phone_sidebar_v1.css` with `evonav_mobile_v1.css` and renames the login sheet to `evonav_login_v3.css`. Rename again on the next
+`evonav_phone_sidebar_v1.css` with `evonav_mobile_v1.css` and renames the login sheet to `evonav_login_v3.css`; 0.4.3 renames the skin
+to `evonav_skin_gills_v2.css`. Rename again on the next
 change to any of them.
 
 ## Configuration

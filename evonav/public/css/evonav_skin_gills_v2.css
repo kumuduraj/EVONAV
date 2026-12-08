@@ -616,9 +616,14 @@ html.evonav-skin-gills table.table {
   border-color: var(--evs-border) !important;
 }
 
+/*
+ * 0.4.3: header rules are scoped to Frappe's own table headers (Bootstrap .table, the datatable
+ * header, the form grid heading). A plain <table> only gets the thead row colour, so headers an
+ * app styles with its own th classes (e.g. the slprod dashboard day columns) keep their colours
+ * without !important.
+ */
 html.evonav-skin-gills table thead,
 html.evonav-skin-gills .table thead,
-html.evonav-skin-gills table thead th,
 html.evonav-skin-gills .table thead th,
 html.evonav-skin-gills .dt-header,
 html.evonav-skin-gills .dt-header-cell,
@@ -630,12 +635,13 @@ html.evonav-skin-gills .grid-heading-row .static-area {
   font-weight: 600;
 }
 
+/* 0.4.3: no generic `table th`; datatable header content inherits from its header cell (Frappe
+   sets no colour of its own there), so a report's own header colour can apply */
 html.evonav-skin-gills table td,
-html.evonav-skin-gills table th,
 html.evonav-skin-gills .table td,
 html.evonav-skin-gills .table th,
 html.evonav-skin-gills .dt-cell,
-html.evonav-skin-gills .dt-cell__content,
+html.evonav-skin-gills .dt-cell:not(.dt-cell--header) .dt-cell__content,
 html.evonav-skin-gills .grid-static-col,
 html.evonav-skin-gills .grid-row .data-row .static-area {
   color: var(--evs-text-primary) !important;

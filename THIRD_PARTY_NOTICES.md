@@ -35,7 +35,7 @@ SOFTWARE.
 
 ## nexus_theme (Gills Skin variable mapping)
 
-`evonav/public/css/evonav_skin_gills_v1.css` (the opt-in Gills Skin, 0.4.0)
+`evonav/public/css/evonav_skin_gills_v2.css` (the opt-in Gills Skin, 0.4.0)
 ports the Frappe-variable mapping and component rules of
 `public/css/theme_variables.bundle.css` and the Frappe v16 solid-sidebar rules
 of `public/css/sidebar_skin.bundle.css` from nexus_theme 2.1.2

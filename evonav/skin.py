@@ -22,7 +22,7 @@ from frappe import _
 
 SKINS = {
     "Gills": {
-        "css": "evonav_skin_gills_v1.css",
+        "css": "evonav_skin_gills_v2.css",
         "class": "evonav-skin-gills",
         "variants": {"Charcoal": "", "Teal": "evonav-skin-teal"},
         "default_variant": "Charcoal",
