@@ -648,6 +648,11 @@ html.evonav-skin-gills .grid-row .data-row .static-area {
   border-color: var(--evs-border) !important;
 }
 
+/* datatable header content keeps the skin's border colour (only its text colour is left free) */
+html.evonav-skin-gills .dt-cell--header .dt-cell__content {
+  border-color: var(--evs-border) !important;
+}
+
 html.evonav-skin-gills table tr,
 html.evonav-skin-gills .table tr,
 html.evonav-skin-gills .dt-row,
