@@ -1,7 +1,7 @@
 """Opt-in Login Style (Evonav Settings > Login Style).
 
 The look itself lives in a static stylesheet shipped through web_include_css
-(public/css/evonav_login_v2.css). Every rule in it is scoped to
+(public/css/evonav_login_v3.css). Every rule in it is scoped to
 body.evonav-login-style, so on its own it changes nothing.
 
 This update_website_context hook switches it on: only when

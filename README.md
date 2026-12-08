@@ -35,7 +35,7 @@ Frappe Desk tweaks for workspace icons and navbar items.
    and focus ring, a split panel with the headline and subline from 992 px,
    an accent strip below that, full-bleed card below 576 px, dark colours
    under `prefers-color-scheme: dark`. Website navbar/footer hidden there.
-   - Static stylesheet via `web_include_css` (`evonav_login_v2.css`), plain
+   - Static stylesheet via `web_include_css` (`evonav_login_v3.css`), plain
      CSS (no nesting / `:is()` / `:has()`), every rule scoped to
      `body.evonav-login-style`, so it is inert until switched on.
    - `update_website_context` (`evonav/website.py`) adds that body class and
@@ -47,14 +47,15 @@ Frappe Desk tweaks for workspace icons and navbar items.
      *Apply to Login & Website*; use one login style.
    - Layout adapted from fizmoh-theme (MIT); see `THIRD_PARTY_NOTICES.md`.
 
-5. **Phone sidebar fix** (0.3.1) — `evonav_phone_sidebar_v1.css`. Below
-   576 px Frappe hides the closed sidebar drawer by making it transparent;
-   nexus_theme's Tinted / Solid / Gradient sidebar skins set the background
-   with `!important`, which left a solid 224 px block over the page on
-   phones. The rule restores the transparent closed drawer. It only applies
-   under 576 px, with the sidebar closed, while a nexus_theme sidebar skin is
-   active (`html[data-app-theme][data-sidebar-style]`); without nexus_theme
-   it matches nothing.
+5. **Phone tweaks** (0.4.2) — `evonav_mobile_v1.css`, phones only (< 576 px):
+   the Appearance dialog keeps 16 px from both screen edges and has 40 px
+   selects and buttons; menu rows (`.es-menu__item`, e.g. the header menu's
+   Appearance / Change Password) are 40 px tall; on /login and
+   /update-password the "Forgot password?" and "Back to sign in" links are
+   40 px tap targets (in `evonav_login_v3.css`). Nothing changes from 576 px
+   up. It replaces the 0.3.1 phone sidebar fix (`evonav_phone_sidebar_v1.css`),
+   which only matched nexus_theme's attributes and was inert after
+   nexus_theme was removed.
 
 6. **Gills Skin** (0.4.0, opt-in, off by default) — `Evonav Settings > Skin`
    = *None* / *Gills*. A fixed CSS skin with predefined Gills variants, not a
@@ -141,7 +142,8 @@ name (`_v2`).
 nginx caches `/assets` for a year, so changed asset files get a new name:
 0.2.0 ships `evonav_loader_v2.js` and `navbar_hide_v2.css`; 0.3.0 adds
 `evonav_login_v2.css`; 0.3.1 adds `evonav_phone_sidebar_v1.css`; 0.4.0 replaces the loader with `evonav_loader_v3.js` and adds
-`evonav_skin_gills_v1.css` (inlined through bootinfo, so the name is for consistency). Rename again on the next
+`evonav_skin_gills_v1.css` (inlined through bootinfo, so the name is for consistency); 0.4.2 replaces
+`evonav_phone_sidebar_v1.css` with `evonav_mobile_v1.css` and renames the login sheet to `evonav_login_v3.css`. Rename again on the next
 change to any of them.
 
 ## Configuration

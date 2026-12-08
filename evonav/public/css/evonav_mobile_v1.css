@@ -1,0 +1,33 @@
+/*
+ * Evonav phone tweaks (0.4.2). Replaces evonav_phone_sidebar_v1.css (0.3.1), whose rules were
+ * keyed to nexus_theme attributes and became inert when nexus_theme was removed.
+ *
+ * Phones only (< 576 px); every rule is inside the media query, so wider screens are untouched.
+ * Versioned filename: nginx caches /assets for a year, so rename (evonav_mobile_v2.css, ...)
+ * and update hooks.py app_include_css on every change.
+ */
+@media (max-width: 575.98px) {
+	/* Appearance dialog: 16 px from both screen edges (Bootstrap leaves 7 px) */
+	.evonav-appearance-dialog .modal-dialog {
+		width: auto;
+		max-width: calc(100vw - 32px);
+		margin: 16px auto;
+	}
+
+	/* ... and 40 px tap targets for its selects and buttons (were 25-28 px) */
+	.evonav-appearance-dialog .form-control,
+	.evonav-appearance-dialog .modal-footer .btn,
+	.evonav-appearance-dialog .modal-footer .es-button {
+		min-height: 40px;
+	}
+	.evonav-appearance-dialog .modal-header .btn-modal-close,
+	.evonav-appearance-dialog .modal-header .es-button {
+		min-width: 40px;
+		min-height: 40px;
+	}
+
+	/* Menu rows (header menu: Appearance, Change Password, ...): 40 px tap targets (were 25 px) */
+	.es-menu__item {
+		min-height: 40px;
+	}
+}

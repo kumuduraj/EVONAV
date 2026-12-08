@@ -318,3 +318,14 @@ body.evonav-login-style[data-path="update-password"] .page-card .page-card-actio
 		padding: 56px 28px 32px;
 	}
 }
+
+/* ---------- phones (0.4.2): 40 px tap targets for the text links ---------- */
+@media (max-width: 575.98px) {
+	body.evonav-login-style[data-path="login"] a[href="#forgot"],
+	body.evonav-login-style[data-path="login"] a[href="#login"],
+	body.evonav-login-style[data-path="update-password"] a[href="/login"] {
+		display: inline-flex;
+		align-items: center;
+		min-height: 40px;
+	}
+}

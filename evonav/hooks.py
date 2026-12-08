@@ -17,8 +17,9 @@ app_include_js = [
 
 app_include_css = [
     "/assets/evonav/css/navbar_hide_v2.css",
-    # 0.3.1: phones only (< 576 px, sidebar closed, nexus_theme skin active)
-    "/assets/evonav/css/evonav_phone_sidebar_v1.css",
+    # 0.4.2: phones only (< 576 px): Appearance dialog margins, 40 px menu rows.
+    # Replaces evonav_phone_sidebar_v1.css (0.3.1, nexus_theme-keyed, inert since its removal).
+    "/assets/evonav/css/evonav_mobile_v1.css",
 ]
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -28,7 +29,7 @@ app_include_css = [
 # Enable Login Style is ticked.
 # ─────────────────────────────────────────────────────────────────────────────
 web_include_css = [
-    "/assets/evonav/css/evonav_login_v2.css",
+    "/assets/evonav/css/evonav_login_v3.css",
 ]
 
 update_website_context = "evonav.website.update_website_context"
